@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>渣難語錄模擬器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <aside class="panel setup-panel">
+      <div class="brand">
+        <span class="brand-mark">Z</span>
+        <div>
+          <p>虛構角色測試</p>
+          <strong>渣難模擬器</strong>
+        </div>
+      </div>
+
+      <section class="controls">
+        <label for="personality">角色設定</label>
+        <div class="segmented" id="personality" role="radiogroup" aria-label="角色設定">
+          <button type="button" class="segment active" data-personality="曖昧型" role="radio" aria-checked="true">曖昧型</button>
+          <button type="button" class="segment" data-personality="冷淡型" role="radio" aria-checked="false">冷淡型</button>
+          <button type="button" class="segment" data-personality="嘴硬型" role="radio" aria-checked="false">嘴硬型</button>
+        </div>
+
+        <label for="intensity">渣難值</label>
+        <div class="slider-row">
+          <input id="intensity" type="range" min="1" max="100" value="68">
+          <output id="intensityValue" for="intensity">68</output>
+        </div>
+
+        <label>語氣風格</label>
+        <div class="style-list" id="styleList">
+          <button type="button" class="style-chip active" data-style="幽默">幽默</button>
+          <button type="button" class="style-chip" data-style="高冷">高冷</button>
+          <button type="button" class="style-chip" data-style="毒舌">毒舌</button>
+        </div>
+      </section>
+
+      <button id="generateButton" class="generate-button" type="button">
+        <span>生成語錄</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </aside>
+
+    <section class="stage" aria-live="polite">
+      <header class="stage-header">
+        <div>
+          <p class="eyebrow">今日角色</p>
+          <h1 id="characterName">曖昧學長</h1>
+        </div>
+        <div class="status-pill"><span></span> 模擬運行中</div>
+      </header>
+
+      <div class="quote-card">
+        <div class="quote-mark">“</div>
+        <p id="quoteText">我不是不回你，是在讓你學會期待。</p>
+        <div class="quote-meta">
+          <span id="personalityTag">曖昧型</span>
+          <span id="styleTag">幽默語氣</span>
+        </div>
+      </div>
+
+      <div class="meter-section">
+        <div class="meter-label">
+          <span>渣難指數</span>
+          <strong id="meterScore">68</strong>
+        </div>
+        <div class="meter"><div id="meterFill"></div></div>
+        <div class="meter-ticks"><span>普通</span><span>微渣</span><span>高危</span><span>傳說</span></div>
+      </div>
+
+      <div class="actions">
+        <button id="copyButton" class="action-button" type="button">複製語錄</button>
+        <button id="saveButton" class="action-button save-button" type="button">收藏</button>
+      </div>
+
+      <section class="history-section">
+        <div class="history-heading">
+          <h2>最近生成</h2>
+          <button id="clearButton" type="button">清除</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status">已複製</div>
+  <script src="game.js"></script>
+</body>
+</html>
